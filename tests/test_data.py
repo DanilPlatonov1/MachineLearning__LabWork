@@ -36,3 +36,13 @@ def test_values_in_allowed_ranges(sample_df, schema):
 def test_splits_do_not_leak(splits, cfg):
     report = leakage_report(splits, cfg)
     assert report["ok"], report
+
+def test_target_not_in_features(cfg):
+    used = cfg["features"]["numeric"] + cfg["features"]["categorical"]
+    assert cfg["data"]["target"] not in used, "Target не должен быть среди признаков!"
+    assert "row_id" not in used, "Идентификатор не должен использоваться как признак!"
+
+def test_class_balance_similar_across_splits(splits, cfg):
+    t = cfg["data"]["target"]
+    shares = [part[t].mean() for part in splits.values()]
+    assert max(shares) - min(shares) < 0.005, f"Дисбаланс в сплитах: {shares}"

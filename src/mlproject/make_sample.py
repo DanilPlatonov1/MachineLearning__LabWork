@@ -38,10 +38,14 @@ def main() -> None:
     # стратифицированная выборка до 5 МБ
     sample, _ = train_test_split(
         df,
-        train_size=min(30000, len(df) - 1),
+        train_size=min(20000, len(df) - 1),
         stratify=df["Class"],
         random_state=42,
     )
+    float_cols = sample.select_dtypes(include=["float64", "float32"]).columns
+    sample[float_cols] = sample[float_cols].round(4)
+
+    sample.to_csv(SAMPLE, index=False)
     sample.to_csv(SAMPLE, index=False)
     size_mb = SAMPLE.stat().st_size / 1024 / 1024
     print(

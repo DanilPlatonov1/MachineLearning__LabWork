@@ -1,0 +1,41 @@
+{
+  "dataset": "V20 Credit Card Fraud",
+  "source": "data\\raw\\dataset.csv",
+  "strategy": "stratified",
+  "seed": 42,
+  "smoke": false,
+  "cleaning": {
+    "rows_in": 284807,
+    "exact_duplicates": 0,
+    "duplicate_ids": 0,
+    "missing_target": 0,
+    "rows_out": 284807
+  },
+  "sizes": {
+    "train": 170883,
+    "val": 56962,
+    "test": 56962
+  },
+  "leakage": {
+    "id_column_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "ok": true
+  },
+  "target_share": {
+    "train": {
+      "0": 0.9983,
+      "1": 0.0017
+    },
+    "val": {
+      "0": 0.9983,
+      "1": 0.0017
+    },
+    "test": {
+      "0": 0.9983,
+      "1": 0.0017
+    }
+  }
+}

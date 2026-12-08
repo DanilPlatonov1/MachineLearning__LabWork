@@ -129,7 +129,7 @@ monitoring:
 
 # Быстрый прогон для CI и тестов: uv run python -m mlproject.train --smoke
 smoke:
-  rows: 1200
+  rows: 3000
   n_trials: 3
   n_estimators: 60
   epochs: 5
