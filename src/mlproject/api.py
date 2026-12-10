@@ -31,27 +31,51 @@ log = logging.getLogger("mlproject.api")
 
 
 class Features(BaseModel):
-    """Один клиент. Ограничения полей = контракт данных из configs/schema.yaml."""
+    """Одна транзакция. Ограничения полей = контракт данных из configs/schema.yaml."""
 
     model_config = ConfigDict(
         extra="forbid",
         json_schema_extra={"examples": [{
-            "tenure_months": 5, "monthly_charges": 89.9, "total_charges": 450.0,
-            "contract": "month-to-month", "payment_method": "e_wallet",
-            "internet_service": "fiber", "region": "south", "support_calls": 3,
-            "num_services": 2,
+            "V1": 1.2487, "V2": -2.6408, "V3": -0.9931, "V4": -0.6074,
+            "V5": -1.6725, "V6": -0.1232, "V7": -0.6744, "V8": 0.0673,
+            "V9": 0.2096, "V10": 0.7269, "V11": 0.1584, "V12": -1.0297,
+            "V13": -1.9334, "V14": 0.2223, "V15": -0.1269, "V16": 1.7885,
+            "V17": -0.1721, "V18": -0.4166, "V19": 0.9180, "V20": 0.7895,
+            "V21": 0.2770, "V22": -0.3639, "V23": -0.0843, "V24": -0.5511,
+            "V25": -0.7015, "V26": -0.4758, "V27": -0.0889, "V28": 0.0215,
+            "Amount": 472.92,
         }]},
     )
 
-    tenure_months: int = Field(ge=0, le=240, description="Сколько месяцев клиент с нами")
-    monthly_charges: float = Field(ge=0, le=1000, description="Платёж в месяц")
-    total_charges: float | None = Field(default=None, ge=0, description="Сумма всех платежей")
-    contract: Literal["month-to-month", "one-year", "two-year"]
-    payment_method: Literal["card", "bank_transfer", "e_wallet", "cash"]
-    internet_service: Literal["dsl", "fiber", "none"]
-    region: Literal["center", "north", "south", "east", "west"]
-    support_calls: int = Field(ge=0, le=100)
-    num_services: int = Field(ge=0, le=20)
+    V1: float
+    V2: float
+    V3: float
+    V4: float
+    V5: float
+    V6: float
+    V7: float
+    V8: float
+    V9: float
+    V10: float
+    V11: float
+    V12: float
+    V13: float
+    V14: float
+    V15: float
+    V16: float
+    V17: float
+    V18: float
+    V19: float
+    V20: float
+    V21: float
+    V22: float
+    V23: float
+    V24: float
+    V25: float
+    V26: float
+    V27: float
+    V28: float
+    Amount: float = Field(ge=0.0, description="Сумма транзакции")
 
 
 class Prediction(BaseModel):

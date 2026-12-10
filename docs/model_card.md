@@ -65,5 +65,13 @@ PR-AUC - основная метрика, потому что при дисба�
 Модель обеспечивает прозрачность SHAP и возможность оспорить решение.
 
 ## Как использовать
-<!-- Как вызвать сервис (ссылка на README, этап 5), версия модели, кто владелец. -->
-TODO: как пользоваться моделью.
+Модель упакована в REST API на FastAPI.
+Запуск сервиса осуществляется командой "uv run uvicorn mlproject.api:app --reload --port 8000" в терминале. 
+Порт сервера - 8000.
+
+Пример запроса: 
+"$body = @{ V1=1.2487; V2=-2.6408; ...; Amount=472.92 } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType "application/json" -Body $body"
+
+Результат выполнения в консоли: 
+"{"prediction": 0, "probability": 4.01e-08, "model_version": "creditcard-fraud-v20-boosting-202612090539"}"

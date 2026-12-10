@@ -22,7 +22,6 @@ ENV UV_COMPILE_BYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 # 1) Зависимости отдельным слоем: пересобираются, только когда меняется uv.lock.
-#    Если лучшая модель — PyTorch, добавьте --group torch (или экспортируйте её в ONNX).
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --locked --no-dev --no-install-project
 
@@ -32,13 +31,17 @@ COPY configs/ configs/
 COPY models/ models/
 RUN uv sync --locked --no-dev
 
+# Переменные окружения
 ENV PATH="/app/.venv/bin:$PATH" \
     MODEL_PATH=/app/models/model.joblib
 
-# TODO (этап 5): контейнер не должен работать от root — создайте пользователя и переключитесь
-#   на него инструкцией USER.
-# TODO (этап 5): добавьте HEALTHCHECK, который дёргает /health (curl в slim-образе нет,
-#   используйте python -c "import urllib.request; ...").
+# Создаем non-root пользователя и переключаемся на него
+RUN useradd --create-home --uid 10001 app
+USER app
+
+# HEALTHCHECK для проверки живости сервиса
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
 
 EXPOSE 8000
 CMD ["uvicorn", "mlproject.api:app", "--host", "0.0.0.0", "--port", "8000"]
