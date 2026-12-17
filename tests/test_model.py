@@ -42,6 +42,7 @@ def test_prediction_ignores_id(smoke_model, splits, cfg):
 def test_prediction_probabilities_in_range(smoke_model, splits, cfg):
     """Вероятности, которые возвращает модель, лежат в диапазоне [0, 1]."""
     import numpy as np
+
     from mlproject import data as data_mod
 
     X, _ = data_mod.xy(splits["test"].head(500), cfg)

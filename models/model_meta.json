@@ -40,7 +40,7 @@
     0,
     1
   ],
-  "decision_threshold": 0.06,
+  "decision_threshold": 0.04,
   "test_metrics": {
     "roc_auc": 0.971821,
     "pr_auc": 0.867269,

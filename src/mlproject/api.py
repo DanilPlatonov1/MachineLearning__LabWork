@@ -20,7 +20,6 @@ import time
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
 
 import joblib
 import pandas as pd
